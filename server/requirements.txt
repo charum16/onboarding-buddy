@@ -5,6 +5,7 @@ greenlet
 psycopg2-binary
 pgvector
 pypdf
+openpyxl>=3.1
 python-dotenv
 alembic
 fastapi

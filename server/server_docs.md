@@ -131,7 +131,7 @@ Send a `multipart/form-data` request with:
 
 | Field | Type | Required | Description |
 | --- | --- | --- | --- |
-| `file` | File | Yes | A `.pdf`, `.txt`, or `.md` document. |
+| `file` | File | Yes | A `.pdf`, `.txt`, `.md`, `.csv`, `.json`, or `.xlsx` document. |
 | `strategy` | Query parameter | No | Chunking strategy: `fixed_size` (default) or `paragraph`. |
 
 Example:

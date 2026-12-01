@@ -14,7 +14,7 @@ from app.utils.ai_provider import AIProvider
 
 router = APIRouter(prefix="/documents", tags=["documents"])
 
-ALLOWED_SUFFIXES = {".pdf", ".txt", ".md"}
+ALLOWED_SUFFIXES = {".pdf", ".txt", ".md", ".csv", ".json", ".xlsx"}
 
 
 @lru_cache
