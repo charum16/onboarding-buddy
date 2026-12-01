@@ -208,22 +208,6 @@ The guardrail tests cover basic input validation, citation acceptance/rejection,
 - Ensure the hosted backend can reach PostgreSQL and both AI endpoints. `localhost` on a hosted server refers to that server/container, not your development computer.
 - Configure CORS only if the deployment architecture requires browser-origin cross-origin requests. The current Streamlit Python client makes server-side HTTP requests to the API.
 
-## Current scope and limitations
-
-The project statement describes a broader enterprise assistant. The current implementation is a working baseline rather than a complete enterprise production platform.
-
-- **Structured data:** CSV, JSON, database tables, and spreadsheet ingestion are not implemented; current uploads are PDF, TXT, and Markdown.
-- **Prompt optimisation:** the pipeline includes query rephrasing and answer-generation prompt templates. It does not include a systematic prompt-optimisation or experiment framework.
-- **Evaluation:** the included evaluator provides source-hit, lexical reference-term, and citation-presence metrics. It does not calculate semantic faithfulness, answer relevance, or a calibrated LLM-judge score.
-- **Guardrails:** the controls perform basic input validation and output/citation checks. They are not comprehensive prompt-injection detection, content moderation, tenant isolation, or authorization controls. Citation membership confirms that a source/page was retrieved; it does not prove semantic entailment.
-- **Observability:** request IDs, request status/latency, and RAG-stage timing are logged. Distributed tracing, metrics dashboards, alerting, and OpenTelemetry/Prometheus export are not included.
-- **Authentication and access control:** production-grade user authentication, role-based permissions, and tenant-level data isolation are not included in the current baseline.
-- **Conversation history:** the current API persists generated assistant responses, but does not persist the user prompt with an explicit sender/role field. The Streamlit client therefore keeps user turns in session state; conversation display after refresh may not reconstruct the full exchange.
-- **Document management:** document upload is implemented, but a complete document inventory/delete UI and document lifecycle management are not currently exposed.
-- **OCR and multimodal parsing:** scanned PDFs, images, tables, and other non-text document content are not extracted by the current ingestion pipeline.
-
-These limitations are documented to distinguish implemented capabilities from potential future work.
-
 ## Future improvements
 
 - Add structured-data ingestion for CSV, JSON, and tabular sources.
